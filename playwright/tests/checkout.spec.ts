@@ -17,11 +17,23 @@ test.describe('Checkout', () => {
     await expect(checkoutPage.completeHeader).toHaveText(messages.orderComplete);
   });
 
-  test('TC-08: checkout requires a first name', { tag: '@regression' }, async ({ checkoutPage }) => {
-    await checkoutPage.fillCustomerInfo('', customer.lastName, customer.postalCode);
+  /**
+   * Data-driven: the same validation test runs once per required field.
+   */
+  const validationCases = [
+    { id: 'TC-08', field: 'first name', data: { ...customer, firstName: '' }, error: messages.firstNameRequired },
+    { id: 'TC-09', field: 'last name', data: { ...customer, lastName: '' }, error: messages.lastNameRequired },
+    { id: 'TC-10', field: 'postal code', data: { ...customer, postalCode: '' }, error: messages.postalCodeRequired },
+  ];
 
-    await expect(checkoutPage.errorMessage).toHaveText(messages.firstNameRequired);
-  });
+  for (const { id, field, data, error } of validationCases) {
+    test(`${id}: checkout requires a ${field}`, { tag: '@regression' }, async ({ page, checkoutPage }) => {
+      await checkoutPage.fillCustomerInfo(data.firstName, data.lastName, data.postalCode);
+
+      await expect(checkoutPage.errorMessage).toHaveText(error);
+      await expect(page).toHaveURL(/checkout-step-one\.html/);
+    });
+  }
 });
 
 test.describe('Checkout with prepared cart', () => {

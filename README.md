@@ -16,7 +16,7 @@ This repository shows how I approach testing: the **same test scenarios automate
 
 | Folder | Tech | What it covers |
 |---|---|---|
-| [`playwright/`](playwright) | Playwright, TypeScript | UI and API tests, custom fixtures, saved login session, network mocking, smoke/regression tags, Chrome + Firefox |
+| [`playwright/`](playwright) | Playwright, TypeScript | UI, API, visual and accessibility tests, custom fixtures, saved login session, network mocking, data-driven tests, Chromium + Firefox + WebKit + mobile |
 | [`cypress/`](cypress) | Cypress, TypeScript | The same UI tests, custom commands, fixtures |
 | [`selenium-java/`](selenium-java) | Selenium 4, Java, TestNG, Maven | The same UI tests, Page Object Model with explicit waits |
 | [`api-tests/`](api-tests) | Postman, Newman | CRUD and negative tests for a REST API |
@@ -55,11 +55,17 @@ The Playwright suite goes further than the shared scenarios and shows features u
 | **Network interception** | [`tests/network.spec.ts`](playwright/tests/network.spec.ts) | Blocks image requests to test resilience, mocks an API response, and modifies a real API response |
 | **Tags** | All specs | `@smoke` and `@regression`; pull requests run only `@smoke`, pushes to `main` run everything |
 | **Published report** | [GitHub Actions](.github/workflows/tests.yml) | The HTML report is deployed to GitHub Pages after every run on `main` |
+| **Visual regression** | [`tests/visual/`](playwright/tests/visual/visual.spec.ts) | Pages are compared with approved baseline screenshots; baselines are created on Linux by a [manual workflow](.github/workflows/update-visual-baselines.yml) |
+| **Accessibility** | [`tests/accessibility.spec.ts`](playwright/tests/accessibility.spec.ts) | axe-core checks pages against WCAG 2.1 AA; the full result is attached to the report |
+| **Cross-browser and mobile** | [`playwright.config.ts`](playwright/playwright.config.ts) | Desktop Chromium, Firefox and WebKit (Safari engine); the `@smoke` set also runs on Pixel 7 and iPhone 14 emulation |
+| **Data-driven tests** | [`checkout.spec.ts`](playwright/tests/checkout.spec.ts), [`cart.spec.ts`](playwright/tests/cart.spec.ts) | One test definition runs for every required checkout field and every sort option |
 
 ```bash
 npm run test:smoke        # only @smoke tests
 npm run test:regression   # only @regression tests
 npm run test:api          # only API tests
+npm run test:a11y         # accessibility tests
+npm run test:mobile       # mobile emulation
 ```
 
 ## Selenium vs Cypress vs Playwright

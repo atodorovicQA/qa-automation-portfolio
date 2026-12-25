@@ -8,6 +8,7 @@ export class InventoryPage {
   readonly cartLink: Locator;
   readonly sortDropdown: Locator;
   readonly itemPrices: Locator;
+  readonly itemNames: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -17,6 +18,7 @@ export class InventoryPage {
     this.cartLink = page.locator('.shopping_cart_link');
     this.sortDropdown = page.locator('.product_sort_container');
     this.itemPrices = page.locator('.inventory_item_price');
+    this.itemNames = page.locator('.inventory_item_name');
   }
 
   /** Opens the product list directly (the session comes from storageState) */
@@ -39,6 +41,10 @@ export class InventoryPage {
   async getPrices(): Promise<number[]> {
     const texts = await this.itemPrices.allTextContents();
     return texts.map((t) => parseFloat(t.replace('$', '')));
+  }
+
+  async getNames(): Promise<string[]> {
+    return this.itemNames.allTextContents();
   }
 
   async openCart() {

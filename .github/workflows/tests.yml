@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx playwright install --with-deps chromium firefox
+      - run: npx playwright install --with-deps chromium firefox webkit
       # Pull requests run only the fast @smoke set, pushes to main run everything
       - name: Run Playwright tests
         run: npx playwright test ${{ github.event_name == 'pull_request' && '--grep @smoke' || '' }}

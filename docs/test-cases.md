@@ -12,16 +12,18 @@ Test cases marked **Yes** are automated in all three frameworks (Playwright, Cyp
 | TC-06 | Sort products by price, low to high | Logged in | 1. Select "Price (low to high)" in the sort dropdown | Products are listed from the lowest to the highest price | Medium | Yes |
 | TC-07 | Complete an order end to end | Logged in, one product in the cart | 1. Open cart 2. Click Checkout 3. Enter first name, last name, postal code 4. Click Continue 5. Click Finish | Overview page shows the product; after Finish "Thank you for your order!" is shown | High | Yes |
 | TC-08 | Checkout without first name | Logged in, on checkout step one | 1. Leave first name empty 2. Enter last name and postal code 3. Click Continue | Error "First Name is required" is shown, user stays on step one | High | Yes |
-| TC-09 | Checkout without last name | Logged in, on checkout step one | 1. Enter first name 2. Leave last name empty 3. Enter postal code 4. Click Continue | Error "Last Name is required" is shown | Medium | No |
-| TC-10 | Checkout without postal code | Logged in, on checkout step one | 1. Enter first and last name 2. Leave postal code empty 3. Click Continue | Error "Postal Code is required" is shown | Medium | No |
+| TC-09 | Checkout without last name | Logged in, on checkout step one | 1. Enter first name 2. Leave last name empty 3. Enter postal code 4. Click Continue | Error "Last Name is required" is shown | Medium | Yes (Playwright) |
+| TC-10 | Checkout without postal code | Logged in, on checkout step one | 1. Enter first and last name 2. Leave postal code empty 3. Click Continue | Error "Postal Code is required" is shown | Medium | Yes (Playwright) |
 | TC-11 | Order total is calculated correctly | Logged in, two products in the cart | 1. Go to the checkout overview | Item total equals the sum of product prices; total equals item total plus tax | High | Yes (Playwright) |
 | TC-12 | Cart content is kept after logout and login | Logged in, one product in the cart | 1. Open the menu 2. Click Logout 3. Log in again | The product is still in the cart | Low | No |
 | TC-13 | Logout | Logged in | 1. Open the menu 2. Click Logout | Login page opens; opening /inventory.html directly shows an error and requires login | High | No |
 | TC-14 | Product details page | Logged in | 1. Click a product name | Product details page shows the same name, description, price and image as the list | Medium | No |
-| TC-15 | Sort products by name, Z to A | Logged in | 1. Select "Name (Z to A)" | Products are listed in reverse alphabetical order | Low | No |
+| TC-15 | Sort products by name, Z to A | Logged in | 1. Select "Name (Z to A)" | Products are listed in reverse alphabetical order | Low | Yes (Playwright) |
 | TC-16 | Shop works when product images fail to load | Logged in, image requests blocked | 1. Open the product list 2. Add a product to the cart | All 6 products are listed, cart badge shows 1 | Low | Yes (Playwright) |
 | TC-17 | Page shows data from a mocked API response | API response replaced by a mock | 1. Open the Playwright API mocking demo page | The mocked item is shown | Low | Yes (Playwright) |
 | TC-18 | Page shows a modified real API response | Real response changed before it reaches the page | 1. Open the Playwright API mocking demo page | The real list plus the injected item is shown | Low | Yes (Playwright) |
+| TC-19 | Sort products by price, high to low | Logged in | 1. Select "Price (high to low)" | Products are listed from the highest to the lowest price | Low | Yes (Playwright) |
+| TC-20 | Sort products by name, A to Z | Logged in | 1. Select "Name (A to Z)" | Products are listed in alphabetical order | Low | Yes (Playwright) |
 
 ## API test cases – Restful Booker
 
@@ -37,3 +39,19 @@ All API test cases run in Postman/Newman. API-02 to API-08 are also automated wi
 | API-06 | Update booking without token | Status 403 Forbidden |
 | API-07 | Delete booking with token | Status 201 |
 | API-08 | Get deleted booking | Status 404 |
+
+## Accessibility test cases (Playwright + axe)
+
+| ID | Page | Expected result |
+|---|---|---|
+| A11Y-01 | Login | No critical or serious WCAG 2.1 AA violations |
+| A11Y-02 | Product list | No critical or serious WCAG 2.1 AA violations |
+| A11Y-03 | Checkout form | No critical or serious WCAG 2.1 AA violations |
+
+## Visual test cases (Playwright)
+
+| ID | What | Expected result |
+|---|---|---|
+| VIS-01 | Login page, full page | Matches the approved baseline (max 1% difference) |
+| VIS-02 | Product list, full page | Matches the approved baseline (max 1% difference) |
+| VIS-03 | One product card | Matches the approved baseline (max 1% difference) |

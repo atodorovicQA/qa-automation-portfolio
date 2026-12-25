@@ -1,0 +1,34 @@
+name: Update visual baselines
+
+# Run this manually from the Actions tab the first time, and whenever a visual
+# change is intended. It creates the baseline screenshots on Linux and commits them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Create baseline screenshots
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: playwright
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - name: Take baseline screenshots
+        run: npx playwright test --project=visual --update-snapshots
+      - name: Commit baselines
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__
+          git diff --cached --quiet && echo "No changes" && exit 0
+          git commit -m "Update visual baselines"
+          git push
