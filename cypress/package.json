@@ -1,0 +1,14 @@
+{
+  "name": "cypress-saucedemo-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI test automation for SauceDemo with Cypress and TypeScript",
+  "scripts": {
+    "test": "cypress run",
+    "open": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^14.0.0",
+    "typescript": "^5.6.0"
+  }
+}
