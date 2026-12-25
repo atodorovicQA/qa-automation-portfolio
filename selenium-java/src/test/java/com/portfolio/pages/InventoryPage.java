@@ -37,8 +37,13 @@ public class InventoryPage extends BasePage {
         return text(cartBadge);
     }
 
+    /** Waits up to 10 s for the badge to disappear; returns false once it is gone. */
     public boolean isCartBadgeDisplayed() {
-        return isPresent(cartBadge);
+        try {
+            return !wait.until(ExpectedConditions.invisibilityOfElementLocated(cartBadge));
+        } catch (org.openqa.selenium.TimeoutException e) {
+            return true;
+        }
     }
 
     public void sortBy(String value) {
