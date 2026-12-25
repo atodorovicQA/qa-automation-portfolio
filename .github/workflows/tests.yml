@@ -70,7 +70,7 @@ jobs:
           path: cypress/cypress/screenshots
 
   selenium:
-    name: Selenium (Java + TestNG)
+    name: Selenium + Rest Assured (Java + TestNG)
     runs-on: ubuntu-latest
     defaults:
       run:

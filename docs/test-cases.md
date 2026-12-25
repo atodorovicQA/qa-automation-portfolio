@@ -27,7 +27,7 @@ Test cases marked **Yes** are automated in all three frameworks (Playwright, Cyp
 
 ## API test cases – Restful Booker
 
-All API test cases run in Postman/Newman. API-02 to API-08 are also automated with Playwright's `request` fixture.
+All API test cases are automated in Postman/Newman and in Java with Rest Assured (API-04 also validates the JSON schema). API-02 to API-08 are also automated with Playwright's `request` fixture.
 
 | ID | Title | Expected result |
 |---|---|---|

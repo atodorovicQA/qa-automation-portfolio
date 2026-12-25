@@ -18,7 +18,7 @@ This repository shows how I approach testing: the **same test scenarios automate
 |---|---|---|
 | [`playwright/`](playwright) | Playwright, TypeScript | UI, API, visual and accessibility tests, custom fixtures, saved login session, network mocking, data-driven tests, Chromium + Firefox + WebKit + mobile |
 | [`cypress/`](cypress) | Cypress, TypeScript | The same UI tests, custom commands, fixtures |
-| [`selenium-java/`](selenium-java) | Selenium 4, Java, TestNG, Maven | The same UI tests, Page Object Model with explicit waits |
+| [`selenium-java/`](selenium-java) | Selenium 4, Rest Assured, Java, TestNG, Maven | The same UI tests (Page Object Model with explicit waits) and API tests with Rest Assured, including JSON schema validation |
 | [`api-tests/`](api-tests) | Postman, Newman | CRUD and negative tests for a REST API |
 | [`docs/`](docs) | Markdown | [Test plan](docs/test-plan.md), [test cases](docs/test-cases.md), [bug reports](docs/bug-reports.md) |
 | [`.github/workflows/`](.github/workflows) | GitHub Actions | All four suites run on every push |
@@ -40,7 +40,13 @@ The UI scenarios are identical in all three frameworks, so the code can be compa
 | TC-07 | Complete an order end to end | ✅ | ✅ | ✅ |
 | TC-08 | Checkout requires a first name | ✅ | ✅ | ✅ |
 
-API: 8 requests covering health check, authentication, create, read, update, unauthorized update, delete and get after delete.
+API: 8 scenarios covering health check, authentication, create, read, update, unauthorized update, delete and get after delete. The same API is tested three ways:
+
+| Tool | Where | Notes |
+|---|---|---|
+| Postman + Newman | [`api-tests/`](api-tests) | Collection with test scripts, HTML report |
+| Rest Assured + TestNG (Java) | [`selenium-java/src/test/java/com/portfolio/api/`](selenium-java/src/test/java/com/portfolio/api) | `given / when / then` style, shared request spec, JSON schema validation, ordered with `dependsOnMethods` |
+| Playwright `request` | [`playwright/tests/api/`](playwright/tests/api) | Runs in its own project without a browser |
 
 ## Playwright: beyond the basics
 
@@ -102,7 +108,7 @@ npx cypress run              # npx cypress open for the interactive runner
 
 # Selenium
 cd selenium-java
-mvn test                     # mvn test -Dheadless=true to run without a browser window
+mvn test                     # UI + API; -Dheadless=true runs without a browser window
 
 # API
 cd api-tests
