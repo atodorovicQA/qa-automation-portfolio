@@ -1,6 +1,6 @@
 # Test Cases – SauceDemo
 
-Test cases marked **Automated** are implemented in all three frameworks (Playwright, Cypress, Selenium) with the same ID.
+Test cases marked **Yes** are automated in all three frameworks (Playwright, Cypress, Selenium) with the same ID. **Yes (Playwright)** marks tests that show Playwright-specific features.
 
 | ID | Title | Preconditions | Steps | Expected result | Priority | Automated |
 |---|---|---|---|---|---|---|
@@ -14,13 +14,18 @@ Test cases marked **Automated** are implemented in all three frameworks (Playwri
 | TC-08 | Checkout without first name | Logged in, on checkout step one | 1. Leave first name empty 2. Enter last name and postal code 3. Click Continue | Error "First Name is required" is shown, user stays on step one | High | Yes |
 | TC-09 | Checkout without last name | Logged in, on checkout step one | 1. Enter first name 2. Leave last name empty 3. Enter postal code 4. Click Continue | Error "Last Name is required" is shown | Medium | No |
 | TC-10 | Checkout without postal code | Logged in, on checkout step one | 1. Enter first and last name 2. Leave postal code empty 3. Click Continue | Error "Postal Code is required" is shown | Medium | No |
-| TC-11 | Order total is calculated correctly | Logged in, two products in the cart | 1. Go to the checkout overview | Item total equals the sum of product prices; total equals item total plus tax | High | No |
+| TC-11 | Order total is calculated correctly | Logged in, two products in the cart | 1. Go to the checkout overview | Item total equals the sum of product prices; total equals item total plus tax | High | Yes (Playwright) |
 | TC-12 | Cart content is kept after logout and login | Logged in, one product in the cart | 1. Open the menu 2. Click Logout 3. Log in again | The product is still in the cart | Low | No |
 | TC-13 | Logout | Logged in | 1. Open the menu 2. Click Logout | Login page opens; opening /inventory.html directly shows an error and requires login | High | No |
 | TC-14 | Product details page | Logged in | 1. Click a product name | Product details page shows the same name, description, price and image as the list | Medium | No |
 | TC-15 | Sort products by name, Z to A | Logged in | 1. Select "Name (Z to A)" | Products are listed in reverse alphabetical order | Low | No |
+| TC-16 | Shop works when product images fail to load | Logged in, image requests blocked | 1. Open the product list 2. Add a product to the cart | All 6 products are listed, cart badge shows 1 | Low | Yes (Playwright) |
+| TC-17 | Page shows data from a mocked API response | API response replaced by a mock | 1. Open the Playwright API mocking demo page | The mocked item is shown | Low | Yes (Playwright) |
+| TC-18 | Page shows a modified real API response | Real response changed before it reaches the page | 1. Open the Playwright API mocking demo page | The real list plus the injected item is shown | Low | Yes (Playwright) |
 
 ## API test cases – Restful Booker
+
+All API test cases run in Postman/Newman. API-02 to API-08 are also automated with Playwright's `request` fixture.
 
 | ID | Title | Expected result |
 |---|---|---|

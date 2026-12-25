@@ -5,6 +5,7 @@ node_modules/
 playwright/test-results/
 playwright/playwright-report/
 playwright/blob-report/
+playwright/.auth/
 
 # Cypress
 cypress/cypress/videos/

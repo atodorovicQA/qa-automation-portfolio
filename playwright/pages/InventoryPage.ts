@@ -3,6 +3,7 @@ import { Page, Locator } from '@playwright/test';
 export class InventoryPage {
   readonly page: Page;
   readonly title: Locator;
+  readonly items: Locator;
   readonly cartBadge: Locator;
   readonly cartLink: Locator;
   readonly sortDropdown: Locator;
@@ -11,10 +12,16 @@ export class InventoryPage {
   constructor(page: Page) {
     this.page = page;
     this.title = page.locator('.title');
+    this.items = page.locator('.inventory_item');
     this.cartBadge = page.locator('.shopping_cart_badge');
     this.cartLink = page.locator('.shopping_cart_link');
     this.sortDropdown = page.locator('.product_sort_container');
     this.itemPrices = page.locator('.inventory_item_price');
+  }
+
+  /** Opens the product list directly (the session comes from storageState) */
+  async open() {
+    await this.page.goto('/inventory.html');
   }
 
   async addToCart(productId: string) {

@@ -6,6 +6,8 @@ Hi, I'm **Aleksandar Todorovic**, a QA Engineer with 6+ years of experience in m
 
 This repository shows how I approach testing: the **same test scenarios automated in Selenium, Cypress and Playwright**, API tests, and the manual QA documentation behind them (test plan, test cases, bug reports). It mirrors work I have done professionally, where I migrated Selenium tests to Cypress and later to Playwright.
 
+📊 **[Live Playwright test report](https://atodorovicqa.github.io/qa-automation-portfolio/)**, published automatically after every run
+
 📫 [LinkedIn](https://www.linkedin.com/in/aleksandartodorovic95) · todorovicaleksandar.business@gmail.com
 
 ---
@@ -14,7 +16,7 @@ This repository shows how I approach testing: the **same test scenarios automate
 
 | Folder | Tech | What it covers |
 |---|---|---|
-| [`playwright/`](playwright) | Playwright, TypeScript | UI tests, Page Object Model, Chrome + Firefox, HTML report |
+| [`playwright/`](playwright) | Playwright, TypeScript | UI and API tests, custom fixtures, saved login session, network mocking, smoke/regression tags, Chrome + Firefox |
 | [`cypress/`](cypress) | Cypress, TypeScript | The same UI tests, custom commands, fixtures |
 | [`selenium-java/`](selenium-java) | Selenium 4, Java, TestNG, Maven | The same UI tests, Page Object Model with explicit waits |
 | [`api-tests/`](api-tests) | Postman, Newman | CRUD and negative tests for a REST API |
@@ -39,6 +41,26 @@ The UI scenarios are identical in all three frameworks, so the code can be compa
 | TC-08 | Checkout requires a first name | ✅ | ✅ | ✅ |
 
 API: 8 requests covering health check, authentication, create, read, update, unauthorized update, delete and get after delete.
+
+## Playwright: beyond the basics
+
+The Playwright suite goes further than the shared scenarios and shows features used in real projects:
+
+| Feature | Where | What it does |
+|---|---|---|
+| **Custom fixtures** | [`fixtures/fixtures.ts`](playwright/fixtures/fixtures.ts) | Page objects are injected into tests (`async ({ inventoryPage }) => …`) instead of being created in every test |
+| **Log in once with `storageState`** | [`tests/auth.setup.ts`](playwright/tests/auth.setup.ts) | A setup project logs in once and saves the session; all UI tests start already logged in, which makes them faster |
+| **API testing** | [`tests/api/booking.spec.ts`](playwright/tests/api/booking.spec.ts) | Full CRUD and authorization tests with the built-in `request` fixture, in their own project without a browser |
+| **Hybrid test setup** | [`tests/checkout.spec.ts`](playwright/tests/checkout.spec.ts) (TC-11) | The cart is prepared directly in local storage instead of through the UI, then the order total is checked in the UI |
+| **Network interception** | [`tests/network.spec.ts`](playwright/tests/network.spec.ts) | Blocks image requests to test resilience, mocks an API response, and modifies a real API response |
+| **Tags** | All specs | `@smoke` and `@regression`; pull requests run only `@smoke`, pushes to `main` run everything |
+| **Published report** | [GitHub Actions](.github/workflows/tests.yml) | The HTML report is deployed to GitHub Pages after every run on `main` |
+
+```bash
+npm run test:smoke        # only @smoke tests
+npm run test:regression   # only @regression tests
+npm run test:api          # only API tests
+```
 
 ## Selenium vs Cypress vs Playwright
 
@@ -84,4 +106,4 @@ npm test                     # HTML report in api-tests/newman/report.html
 
 ## Continuous integration
 
-Every push to `main` runs all four suites in parallel on GitHub Actions. Playwright, Selenium and API reports are saved as build artifacts on each run.
+Every push to `main` runs all four suites in parallel on GitHub Actions, and pull requests run the Playwright `@smoke` set. Playwright, Selenium and API reports are saved as build artifacts on each run, and the Playwright report is also published to [GitHub Pages](https://atodorovicqa.github.io/qa-automation-portfolio/).

@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const STORAGE_STATE = '.auth/standard-user.json';
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -14,7 +16,28 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    // 1. Logs in once and saves the session for the UI projects
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
+
+    // 2. UI tests in two browsers, starting already logged in
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'], storageState: STORAGE_STATE },
+      dependencies: ['setup'],
+      testIgnore: /tests[\\/]api[\\/]/,
+    },
+    {
+      name: 'firefox',
+      use: { ...devices['Desktop Firefox'], storageState: STORAGE_STATE },
+      dependencies: ['setup'],
+      testIgnore: /tests[\\/]api[\\/]/,
+    },
+
+    // 3. API tests: no browser needed
+    {
+      name: 'api',
+      testMatch: /tests[\\/]api[\\/].*\.spec\.ts/,
+      use: { baseURL: 'https://restful-booker.herokuapp.com' },
+    },
   ],
 });
