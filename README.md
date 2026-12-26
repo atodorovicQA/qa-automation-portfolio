@@ -68,6 +68,7 @@ The Playwright suite goes further than the shared scenarios and shows features u
 | **Cross-browser and mobile** | [`playwright.config.ts`](playwright/playwright.config.ts) | Desktop Chromium, Firefox and WebKit (Safari engine); the `@smoke` set also runs on Pixel 7 and iPhone 14 emulation |
 | **Data-driven tests** | [`checkout.spec.ts`](playwright/tests/checkout.spec.ts), [`cart.spec.ts`](playwright/tests/cart.spec.ts) | One test definition runs for every required checkout field and every sort option |
 | **Sharding** | [GitHub Actions](.github/workflows/tests.yml) | The suite is split across 3 parallel machines in CI; the shard results are merged into one HTML report |
+| **Docker** | [`docker-compose.yml`](playwright/docker-compose.yml) | The suite runs in the official Playwright image, so visual tests work locally on Windows with the same Linux baselines as CI |
 | **Lint and type check** | [`eslint.config.mjs`](playwright/eslint.config.mjs) | ESLint with the Playwright plugin (missing `await`, tests without assertions, focused tests) and a TypeScript check run on every push |
 | **AI-assisted tests** | [`docs/ai-assisted-testing.md`](docs/ai-assisted-testing.md) | TC-12, TC-13 and TC-14 were planned and generated with Playwright's AI agents (planner, generator, healer) in Claude Code, then reviewed and corrected by me; the page shows what the AI did, what I changed, and the bug it surfaced |
 | **Client certificates** | [`tests/certificates/`](playwright/tests/certificates/client-certificate.spec.ts) | A site with client certificate authentication refuses the browser without a certificate and opens with a valid certificate and key passphrase (Playwright `clientCertificates`); the test explains why the legacy `.p12` file is not used |
@@ -132,6 +133,21 @@ python -m pytest
 ## Continuous integration
 
 Every push to `main` runs all suites in parallel on GitHub Actions, and pull requests run the Playwright `@smoke` set. Playwright, Selenium and API reports are saved as build artifacts on each run, and the Playwright report is also published to [GitHub Pages](https://atodorovicqa.github.io/qa-automation-portfolio/).
+
+## Run Playwright in Docker
+
+[`playwright/docker-compose.yml`](playwright/docker-compose.yml) runs the Playwright suite in the official Playwright Docker image (Ubuntu with all browsers). Every machine, including Windows, then gets the same Linux environment as CI.
+
+This matters for the visual tests: their baselines are Linux screenshots, and fonts render differently on Windows, so the visual tests are skipped in a normal local run. In Docker they run locally too, and the baselines can be refreshed without CI.
+
+```bash
+cd playwright
+npm run docker:test               # all tests, including visual
+npm run docker:visual             # only the visual tests
+npm run docker:update-snapshots   # create or refresh the visual baselines
+```
+
+The image tag is pinned to the same version as `@playwright/test` in `package.json`, because each Playwright version expects specific browser builds. The HTML report is written to `playwright/playwright-report` on the host.
 
 ## Azure DevOps
 

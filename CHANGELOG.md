@@ -2,6 +2,15 @@
 
 All notable changes to this portfolio, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.10.0] – 2026-12-26
+
+### Added
+- Playwright suite runs in the official Playwright Docker image with `docker compose`, so visual tests work locally on Windows with the same Linux baselines as CI
+- npm scripts `docker:test`, `docker:visual` and `docker:update-snapshots`
+
+### Changed
+- `@playwright/test` is pinned to an exact version that matches the Docker image tag
+
 ## [1.9.0] – 2026-12-26
 
 ### Added

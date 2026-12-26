@@ -1,0 +1,39 @@
+# Runs the Playwright tests in the official Playwright Docker image (Ubuntu, with all browsers),
+# so every machine, including Windows, gets the same Linux environment as CI.
+# This also makes the visual tests work locally: their baselines are Linux screenshots.
+#
+# The image tag must match the @playwright/test version in package.json.
+#
+#   npm run docker:test               all tests, including visual
+#   npm run docker:visual             only the visual tests
+#   npm run docker:update-snapshots   create or refresh the visual baselines
+
+x-playwright: &playwright
+  image: mcr.microsoft.com/playwright:v1.66.0-noble
+  working_dir: /work
+  volumes:
+    - ./:/work
+    # Linux packages are kept in their own volume, separate from the Windows node_modules
+    - node_modules:/work/node_modules
+  environment:
+    CI: 'true'
+    PLAYWRIGHT_HTML_OPEN: never
+  # Recommended for Chromium: avoids running out of shared memory
+  ipc: host
+  init: true
+
+services:
+  tests:
+    <<: *playwright
+    command: ["bash", "-c", "npm ci && npx playwright test --reporter=list,html"]
+
+  visual:
+    <<: *playwright
+    command: ["bash", "-c", "npm ci && npx playwright test --project=visual --reporter=list,html"]
+
+  update-snapshots:
+    <<: *playwright
+    command: ["bash", "-c", "npm ci && npx playwright test --project=visual --update-snapshots --reporter=list"]
+
+volumes:
+  node_modules:
