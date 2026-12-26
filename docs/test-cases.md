@@ -56,6 +56,16 @@ All API test cases are automated in Postman/Newman and in Java with Rest Assured
 | VIS-02 | Product list, full page | Matches the approved baseline (max 1% difference) |
 | VIS-03 | One product card | Matches the approved baseline (max 1% difference) |
 
+## Client certificate test cases (Playwright)
+
+Run against https://client.badssl.com with the public test certificate from badssl.com: the certificate and a private key protected with a passphrase. badssl.com's `.p12` (PFX) file uses a legacy encryption algorithm that OpenSSL 3 rejects, so the PEM version of the same certificate is used.
+
+| ID | What | Expected result |
+|---|---|---|
+| CERT-01 | Open the site without a client certificate | Status 400, "No required SSL certificate was sent" |
+| CERT-02 | Open the site with the valid certificate and the key passphrase | Status 200, the site opens |
+| CERT-03 | Open the site with a certificate configured for another origin | Status 400, the certificate is not sent to the wrong site |
+
 ## Database test cases (Python + SQL)
 
 Run on a database with 20,000 customers and 200,000 orders. Each DB rule also has a negative test that injects one known defect and checks that the rule finds it. See [database-tests](../database-tests).

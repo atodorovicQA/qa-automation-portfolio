@@ -1,6 +1,6 @@
 # Requirements
 
-A short requirements specification for the systems under test. SauceDemo and Restful Booker are public demo applications without official specifications, so these requirements describe their observed, intended behavior. The web shop database requirements belong to the [database tests](../database-tests).
+A short requirements specification for the systems under test. SauceDemo and Restful Booker are public demo applications without official specifications, so these requirements describe their observed, intended behavior. The web shop database requirements belong to the [database tests](../database-tests), and client certificate authentication is tested on the public test site client.badssl.com.
 
 Every requirement is linked to its test cases in the [traceability matrix](traceability-matrix.md).
 
@@ -58,6 +58,12 @@ Every requirement is linked to its test cases in the [traceability matrix](trace
 | REQ-API-03 | A client can create, read, update and delete a booking. | High |
 | REQ-API-04 | Changing or deleting a booking requires a valid token; requests without one are rejected. | High |
 | REQ-API-05 | A booking response contains all required fields with the correct data types. | Medium |
+
+## Client certificate authentication (client.badssl.com)
+
+| ID | Requirement | Priority |
+|---|---|---|
+| REQ-SEC-01 | A site protected with client certificate authentication opens only for a browser that presents a valid certificate for that site; without one, access is refused. | High |
 
 ## Web shop database
 

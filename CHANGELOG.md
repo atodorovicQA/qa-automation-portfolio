@@ -2,6 +2,12 @@
 
 All notable changes to this portfolio, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.8.0] – 2026-12-26
+
+### Added
+- Client certificate tests in Playwright: client.badssl.com refuses the browser without a certificate, opens with a valid certificate and key passphrase, and a certificate for another origin is not sent. badssl.com's `.p12` file is rejected by OpenSSL 3 because of its legacy encryption, so the PEM version is used
+- REQ-SEC-01 in the requirements and the traceability matrix
+
 ## [1.7.0] – 2026-12-26
 
 ### Added

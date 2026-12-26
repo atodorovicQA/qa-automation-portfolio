@@ -3,6 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 const STORAGE_STATE = '.auth/standard-user.json';
 const API_TESTS = /tests[\\/]api[\\/]/;
 const VISUAL_TESTS = /tests[\\/]visual[\\/]/;
+const CERTIFICATE_TESTS = /tests[\\/]certificates[\\/]/;
 
 export default defineConfig({
   testDir: './tests',
@@ -35,19 +36,19 @@ export default defineConfig({
       name: 'chromium',
       use: { ...devices['Desktop Chrome'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
-      testIgnore: [API_TESTS, VISUAL_TESTS],
+      testIgnore: [API_TESTS, VISUAL_TESTS, CERTIFICATE_TESTS],
     },
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
-      testIgnore: [API_TESTS, VISUAL_TESTS],
+      testIgnore: [API_TESTS, VISUAL_TESTS, CERTIFICATE_TESTS],
     },
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
-      testIgnore: [API_TESTS, VISUAL_TESTS],
+      testIgnore: [API_TESTS, VISUAL_TESTS, CERTIFICATE_TESTS],
     },
 
     // 3. Mobile emulation: the @smoke set on an Android and an iPhone viewport
@@ -55,14 +56,14 @@ export default defineConfig({
       name: 'mobile-chrome',
       use: { ...devices['Pixel 7'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
-      testIgnore: [API_TESTS, VISUAL_TESTS],
+      testIgnore: [API_TESTS, VISUAL_TESTS, CERTIFICATE_TESTS],
       grep: /@smoke/,
     },
     {
       name: 'mobile-safari',
       use: { ...devices['iPhone 14'], storageState: STORAGE_STATE },
       dependencies: ['setup'],
-      testIgnore: [API_TESTS, VISUAL_TESTS],
+      testIgnore: [API_TESTS, VISUAL_TESTS, CERTIFICATE_TESTS],
       grep: /@smoke/,
     },
 
@@ -73,7 +74,14 @@ export default defineConfig({
       use: { baseURL: 'https://restful-booker.herokuapp.com' },
     },
 
-    // 5. Visual regression: runs only in CI, where the Linux baselines live
+    // 5. Client certificate authentication against client.badssl.com (Chromium only)
+    {
+      name: 'certificates',
+      testMatch: /tests[\\/]certificates[\\/].*\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+
+    // 6. Visual regression: runs only in CI, where the Linux baselines live
     ...(process.env.CI
       ? [
           {

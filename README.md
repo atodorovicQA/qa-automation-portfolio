@@ -69,6 +69,7 @@ The Playwright suite goes further than the shared scenarios and shows features u
 | **Sharding** | [GitHub Actions](.github/workflows/tests.yml) | The suite is split across 3 parallel machines in CI; the shard results are merged into one HTML report |
 | **Lint and type check** | [`eslint.config.mjs`](playwright/eslint.config.mjs) | ESLint with the Playwright plugin (missing `await`, tests without assertions, focused tests) and a TypeScript check run on every push |
 | **AI-assisted tests** | [`docs/ai-assisted-testing.md`](docs/ai-assisted-testing.md) | TC-12, TC-13 and TC-14 were planned and generated with Playwright's AI agents (planner, generator, healer) in Claude Code, then reviewed and corrected by me; the page shows what the AI did, what I changed, and the bug it surfaced |
+| **Client certificates** | [`tests/certificates/`](playwright/tests/certificates/client-certificate.spec.ts) | A site with client certificate authentication refuses the browser without a certificate and opens with a valid certificate and key passphrase (Playwright `clientCertificates`); the test explains why the legacy `.p12` file is not used |
 
 ```bash
 npm run test:smoke        # only @smoke tests

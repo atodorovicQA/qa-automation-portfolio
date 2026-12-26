@@ -2,7 +2,7 @@
 
 Links every [requirement](requirements.md) to its [test cases](test-cases.md), the tools that automate them, and the [defects](bug-reports.md) found for it.
 
-**Coverage:** 26 of 26 requirements are covered by at least one automated test. 18 of 18 SauceDemo requirements are automated in Playwright, and the core flows (REQ-01 to REQ-03, REQ-07, REQ-09, REQ-10, REQ-12, REQ-14) also in Cypress and Selenium.
+**Coverage:** 27 of 27 requirements are covered by at least one automated test. 18 of 18 SauceDemo requirements are automated in Playwright, and the core flows (REQ-01 to REQ-03, REQ-07, REQ-09, REQ-10, REQ-12, REQ-14) also in Cypress and Selenium.
 
 Legend: ✅ automated · – not covered by this tool
 
@@ -40,6 +40,12 @@ TC-17 and TC-18 (network mocking) run against Playwright's demo page and show a 
 | REQ-API-03 Create, read, update, delete | API-03, API-04, API-05, API-07, API-08 | ✅ | ✅ | ✅ | – |
 | REQ-API-04 Changes require a token | API-06 | ✅ | ✅ | ✅ | – |
 | REQ-API-05 Response structure | API-04 (JSON schema) | – | ✅ | – | – |
+
+## Client certificate authentication
+
+| Requirement | Test cases | Playwright | Defects |
+|---|---|:---:|---|
+| REQ-SEC-01 Access only with a valid client certificate | CERT-01, CERT-02, CERT-03 | ✅ | – |
 
 ## Web shop database
 
