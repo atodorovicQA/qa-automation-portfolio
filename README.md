@@ -21,7 +21,7 @@ This repository shows how I approach testing: the **same test scenarios automate
 | [`selenium-java/`](selenium-java) | Selenium 4, Rest Assured, Java, TestNG, Maven | The same UI tests (Page Object Model with explicit waits) and API tests with Rest Assured, including JSON schema validation |
 | [`api-tests/`](api-tests) | Postman, Newman | CRUD and negative tests for a REST API |
 | [`database-tests/`](database-tests) | Python, pytest, SQL (SQLite) | Data quality, data reconciliation after a migration, and query performance on a database with hundreds of thousands of rows |
-| [`docs/`](docs) | Markdown | [Test plan](docs/test-plan.md), [test cases](docs/test-cases.md), [bug reports](docs/bug-reports.md), [AI-assisted testing](docs/ai-assisted-testing.md) |
+| [`docs/`](docs) | Markdown | [Requirements](docs/requirements.md), [test plan](docs/test-plan.md), [test cases](docs/test-cases.md), [traceability matrix](docs/traceability-matrix.md), [bug reports](docs/bug-reports.md), [AI-assisted testing](docs/ai-assisted-testing.md) |
 | [`.github/workflows/`](.github/workflows) | GitHub Actions | All suites run on every push |
 
 **Application under test:** [SauceDemo](https://www.saucedemo.com) (demo web shop) and [Restful Booker](https://restful-booker.herokuapp.com) (demo REST API).
@@ -130,3 +130,7 @@ python -m pytest
 ## Continuous integration
 
 Every push to `main` runs all suites in parallel on GitHub Actions, and pull requests run the Playwright `@smoke` set. Playwright, Selenium and API reports are saved as build artifacts on each run, and the Playwright report is also published to [GitHub Pages](https://atodorovicqa.github.io/qa-automation-portfolio/).
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what was added and fixed in each version.
