@@ -81,8 +81,8 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
 
-    // 6. Visual regression: runs only in CI, where the Linux baselines live
-    ...(process.env.CI
+    // 6. Visual regression: runs only in CI on Linux, where the baselines were created
+    ...(process.env.CI && process.platform === 'linux'
       ? [
           {
             name: 'visual',

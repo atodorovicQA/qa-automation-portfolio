@@ -1,0 +1,171 @@
+# Azure DevOps pipeline: runs the same test suites as GitHub Actions and publishes
+# every result to the pipeline's Tests tab.
+#
+# By default it runs on a self-hosted agent in the "Default" pool (Windows or Linux).
+# Choose "Azure Pipelines" when running it to use a Microsoft-hosted Ubuntu agent instead
+# (a new Azure DevOps organization needs a free parallelism grant for that).
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+parameters:
+  - name: agentPool
+    displayName: Agent pool
+    type: string
+    default: Default
+    values:
+      - Default
+      - Azure Pipelines
+
+variables:
+  CI: 'true'
+
+stages:
+  - stage: Tests
+    displayName: Automated tests
+    jobs:
+      # ---------------------------------------------------------------- Playwright
+      - job: Playwright
+        displayName: Playwright (TypeScript)
+        timeoutInMinutes: 30
+        pool:
+          ${{ if eq(parameters.agentPool, 'Azure Pipelines') }}:
+            vmImage: ubuntu-latest
+          ${{ else }}:
+            name: Default
+        steps:
+          - script: npm install
+            displayName: Install packages
+            workingDirectory: playwright
+          - script: npx playwright install --with-deps
+            displayName: Install browsers (Linux)
+            workingDirectory: playwright
+            condition: eq(variables['Agent.OS'], 'Linux')
+          - script: npx playwright install
+            displayName: Install browsers (Windows / macOS)
+            workingDirectory: playwright
+            condition: ne(variables['Agent.OS'], 'Linux')
+          - script: npm run lint
+            displayName: Lint
+            workingDirectory: playwright
+          - script: npx playwright test --reporter=list,junit,html
+            displayName: Run Playwright tests
+            workingDirectory: playwright
+            env:
+              PLAYWRIGHT_JUNIT_OUTPUT_NAME: results/junit.xml
+              PLAYWRIGHT_HTML_OPEN: never
+          - task: PublishTestResults@2
+            displayName: Publish Playwright results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: playwright/results/junit.xml
+              testRunTitle: Playwright
+          - task: PublishPipelineArtifact@1
+            displayName: Save Playwright HTML report
+            condition: succeededOrFailed()
+            inputs:
+              targetPath: playwright/playwright-report
+              artifact: playwright-report
+
+      # ---------------------------------------------------------------- Cypress
+      - job: Cypress
+        displayName: Cypress (TypeScript)
+        timeoutInMinutes: 20
+        pool:
+          ${{ if eq(parameters.agentPool, 'Azure Pipelines') }}:
+            vmImage: ubuntu-latest
+          ${{ else }}:
+            name: Default
+        steps:
+          - script: npm install
+            displayName: Install packages
+            workingDirectory: cypress
+          - script: npx cypress run --reporter junit --reporter-options "mochaFile=results/junit-[hash].xml"
+            displayName: Run Cypress tests
+            workingDirectory: cypress
+          - task: PublishTestResults@2
+            displayName: Publish Cypress results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: cypress/results/*.xml
+              testRunTitle: Cypress
+
+      # ---------------------------------------------------------------- Selenium + Rest Assured
+      - job: Java
+        displayName: Selenium + Rest Assured (Java + TestNG)
+        timeoutInMinutes: 20
+        pool:
+          ${{ if eq(parameters.agentPool, 'Azure Pipelines') }}:
+            vmImage: ubuntu-latest
+          ${{ else }}:
+            name: Default
+        steps:
+          - script: mvn -B test -Dheadless=true
+            displayName: Run Selenium and Rest Assured tests
+            workingDirectory: selenium-java
+          - task: PublishTestResults@2
+            displayName: Publish Java results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: selenium-java/target/surefire-reports/TEST-*.xml
+              testRunTitle: Selenium + Rest Assured
+
+      # ---------------------------------------------------------------- Postman / Newman
+      - job: API
+        displayName: API (Postman + Newman)
+        timeoutInMinutes: 10
+        pool:
+          ${{ if eq(parameters.agentPool, 'Azure Pipelines') }}:
+            vmImage: ubuntu-latest
+          ${{ else }}:
+            name: Default
+        steps:
+          - script: npm install
+            displayName: Install packages
+            workingDirectory: api-tests
+          - script: npx newman run restful-booker.postman_collection.json --reporters cli,junit --reporter-junit-export newman/junit.xml
+            displayName: Run Postman collection
+            workingDirectory: api-tests
+          - task: PublishTestResults@2
+            displayName: Publish API results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: api-tests/newman/junit.xml
+              testRunTitle: API (Postman)
+
+      # ---------------------------------------------------------------- Database
+      - job: Database
+        displayName: Database (Python + SQL)
+        timeoutInMinutes: 10
+        pool:
+          ${{ if eq(parameters.agentPool, 'Azure Pipelines') }}:
+            vmImage: ubuntu-latest
+          ${{ else }}:
+            name: Default
+        steps:
+          - task: UsePythonVersion@0
+            displayName: Use Python 3.12 (Microsoft-hosted agent)
+            condition: eq(variables['Agent.OS'], 'Linux')
+            inputs:
+              versionSpec: '3.12'
+          - script: python -m pip install -r requirements.txt
+            displayName: Install packages
+            workingDirectory: database-tests
+          - script: python -m pytest --junitxml=report/junit.xml
+            displayName: Run database tests
+            workingDirectory: database-tests
+          - task: PublishTestResults@2
+            displayName: Publish database results
+            condition: succeededOrFailed()
+            inputs:
+              testResultsFormat: JUnit
+              testResultsFiles: database-tests/report/junit.xml
+              testRunTitle: Database

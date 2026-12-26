@@ -23,6 +23,7 @@ This repository shows how I approach testing: the **same test scenarios automate
 | [`database-tests/`](database-tests) | Python, pytest, SQL (SQLite) | Data quality, data reconciliation after a migration, and query performance on a database with hundreds of thousands of rows |
 | [`docs/`](docs) | Markdown | [Requirements](docs/requirements.md), [test plan](docs/test-plan.md), [test cases](docs/test-cases.md), [traceability matrix](docs/traceability-matrix.md), [bug reports](docs/bug-reports.md), [AI-assisted testing](docs/ai-assisted-testing.md) |
 | [`.github/workflows/`](.github/workflows) | GitHub Actions | All suites run on every push |
+| [`azure-pipelines.yml`](azure-pipelines.yml) | Azure DevOps | The same suites in Azure Pipelines, with results in the Tests tab; runs on a self-hosted agent or a Microsoft-hosted Ubuntu agent |
 
 **Application under test:** [SauceDemo](https://www.saucedemo.com) (demo web shop) and [Restful Booker](https://restful-booker.herokuapp.com) (demo REST API).
 
@@ -131,6 +132,12 @@ python -m pytest
 ## Continuous integration
 
 Every push to `main` runs all suites in parallel on GitHub Actions, and pull requests run the Playwright `@smoke` set. Playwright, Selenium and API reports are saved as build artifacts on each run, and the Playwright report is also published to [GitHub Pages](https://atodorovicqa.github.io/qa-automation-portfolio/).
+
+## Azure DevOps
+
+[`azure-pipelines.yml`](azure-pipelines.yml) runs Playwright, Cypress, Selenium + Rest Assured, Postman and the database tests in Azure Pipelines. Every job publishes its JUnit results, so all tests appear in the pipeline's **Tests** tab with pass rates and failure details, and the Playwright HTML report is saved as an artifact.
+
+By default the pipeline runs on a **self-hosted agent** in the `Default` pool (my Windows machine), because new Azure DevOps organizations need a manual approval before they can use Microsoft-hosted agents. When running the pipeline, choose **Azure Pipelines** in the "Agent pool" parameter to use a Microsoft-hosted Ubuntu agent instead. Visual tests run only on Linux, where their baselines were created.
 
 ## Changelog
 

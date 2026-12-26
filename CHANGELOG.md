@@ -2,6 +2,15 @@
 
 All notable changes to this portfolio, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.9.0] – 2026-12-26
+
+### Added
+- Azure DevOps pipeline (`azure-pipelines.yml`) for all test suites, with JUnit results published to the Tests tab and the Playwright report saved as an artifact
+- Runs on a self-hosted agent by default, or on a Microsoft-hosted Ubuntu agent when chosen at run time
+
+### Changed
+- Playwright visual tests run only in CI on Linux, where their baselines were created
+
 ## [1.8.0] – 2026-12-26
 
 ### Added
