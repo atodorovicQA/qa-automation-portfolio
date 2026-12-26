@@ -1,4 +1,4 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test';
 
 export class CheckoutPage {
   readonly page: Page;
@@ -33,10 +33,27 @@ export class CheckoutPage {
     await this.page.goto('/checkout-step-one.html');
   }
 
+  /**
+   * Fills the form and checks that every field kept its value before continuing.
+   * In WebKit a value typed right after the page opens was sometimes lost,
+   * so the fill is retried until all three fields show what the test expects.
+   */
   async fillCustomerInfo(firstName: string, lastName: string, postalCode: string) {
-    if (firstName) await this.firstNameInput.fill(firstName);
-    if (lastName) await this.lastNameInput.fill(lastName);
-    if (postalCode) await this.postalCodeInput.fill(postalCode);
+    const fields: [Locator, string][] = [
+      [this.firstNameInput, firstName],
+      [this.lastNameInput, lastName],
+      [this.postalCodeInput, postalCode],
+    ];
+
+    await expect(async () => {
+      for (const [input, value] of fields) {
+        await input.fill(value);
+      }
+      for (const [input, value] of fields) {
+        await expect(input).toHaveValue(value, { timeout: 1_000 });
+      }
+    }).toPass({ timeout: 10_000 });
+
     await this.continueButton.click();
   }
 

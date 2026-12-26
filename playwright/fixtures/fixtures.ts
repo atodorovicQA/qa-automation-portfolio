@@ -3,12 +3,16 @@ import { LoginPage } from '../pages/LoginPage';
 import { InventoryPage } from '../pages/InventoryPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
+import { SideMenu } from '../pages/SideMenu';
+import { ProductDetailsPage } from '../pages/ProductDetailsPage';
 
 type Pages = {
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  sideMenu: SideMenu;
+  productDetailsPage: ProductDetailsPage;
 };
 
 /**
@@ -27,6 +31,12 @@ export const test = base.extend<Pages>({
   },
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
+  },
+  sideMenu: async ({ page }, use) => {
+    await use(new SideMenu(page));
+  },
+  productDetailsPage: async ({ page }, use) => {
+    await use(new ProductDetailsPage(page));
   },
 });
 

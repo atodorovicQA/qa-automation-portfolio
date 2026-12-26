@@ -1,6 +1,6 @@
 # Bug Reports – SauceDemo
 
-Found during exploratory testing with the demo user `problem_user`, which SauceDemo provides with deliberately broken behavior.
+Found during exploratory testing with the demo user `problem_user`, which SauceDemo provides with deliberately broken behavior. BUG-04 was found in automated test runs with `standard_user`.
 
 ---
 
@@ -72,3 +72,27 @@ Found during exploratory testing with the demo user `problem_user`, which SauceD
 **Actual result:** for some products the click has no effect: the button does not change and the cart badge does not increase.
 
 **Evidence:** [Video: bug-03.mp4](bug-03.mp4)
+
+---
+
+## BUG-04: Side menu stays hidden when "Open Menu" is clicked about half a second after the page loads
+
+| Field | Value |
+|---|---|
+| Environment | https://www.saucedemo.com, WebKit 27.2 (Playwright, desktop Safari engine), Windows 11 |
+| User | `standard_user` |
+| Severity | Minor |
+| Priority | Medium |
+
+**Steps to reproduce**
+1. Log in as `standard_user` / `secret_sauce`
+2. Open or reload https://www.saucedemo.com/inventory.html
+3. Click "Open Menu" (top left) about half a second after the page appears
+
+The bug depends on timing, so several attempts may be needed.
+
+**Expected result:** the side menu opens and its links, including Logout, are visible and can be clicked.
+
+**Actual result:** sometimes the menu stays invisible, so the user cannot log out from it. The page marks the menu as open (`aria-hidden="false"`), but the menu element still has the `hidden` attribute.
+
+**Evidence:** observed only in automated runs, not reproduced by hand. The menu stayed hidden in 2 of 12 runs of a script that loaded the page and clicked "Open Menu". In both, the click came 516-533 ms after the menu was added to the page. An automated logout test (TC-13) also failed once because the Logout link stayed hidden until the 30-second timeout. Other browsers were not checked for this bug.

@@ -3,7 +3,7 @@ import playwright from 'eslint-plugin-playwright';
 
 export default tseslint.config(
   {
-    ignores: ['node_modules/', 'playwright-report/', 'test-results/', 'blob-report/', 'all-blob-reports/', '.auth/'],
+    ignores: ['node_modules/', 'playwright-report/', 'test-results/', 'blob-report/', 'all-blob-reports/', '.auth/', '.github/modernize/'],
   },
 
   // General TypeScript rules
