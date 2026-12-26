@@ -6,6 +6,7 @@ playwright/test-results/
 playwright/playwright-report/
 playwright/blob-report/
 playwright/.auth/
+playwright/all-blob-reports/
 
 # Cypress
 cypress/cypress/videos/

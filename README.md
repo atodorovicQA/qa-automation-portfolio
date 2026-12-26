@@ -65,6 +65,8 @@ The Playwright suite goes further than the shared scenarios and shows features u
 | **Accessibility** | [`tests/accessibility.spec.ts`](playwright/tests/accessibility.spec.ts) | axe-core checks pages against WCAG 2.1 AA; the full result is attached to the report |
 | **Cross-browser and mobile** | [`playwright.config.ts`](playwright/playwright.config.ts) | Desktop Chromium, Firefox and WebKit (Safari engine); the `@smoke` set also runs on Pixel 7 and iPhone 14 emulation |
 | **Data-driven tests** | [`checkout.spec.ts`](playwright/tests/checkout.spec.ts), [`cart.spec.ts`](playwright/tests/cart.spec.ts) | One test definition runs for every required checkout field and every sort option |
+| **Sharding** | [GitHub Actions](.github/workflows/tests.yml) | The suite is split across 3 parallel machines in CI; the shard results are merged into one HTML report |
+| **Lint and type check** | [`eslint.config.mjs`](playwright/eslint.config.mjs) | ESLint with the Playwright plugin (missing `await`, tests without assertions, focused tests) and a TypeScript check run on every push |
 
 ```bash
 npm run test:smoke        # only @smoke tests
@@ -72,6 +74,8 @@ npm run test:regression   # only @regression tests
 npm run test:api          # only API tests
 npm run test:a11y         # accessibility tests
 npm run test:mobile       # mobile emulation
+npm run lint              # ESLint
+npm run typecheck         # TypeScript check
 ```
 
 ## Selenium vs Cypress vs Playwright

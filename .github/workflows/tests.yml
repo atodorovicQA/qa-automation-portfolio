@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 jobs:
-  playwright:
-    name: Playwright (TypeScript)
+  playwright-lint:
+    name: Playwright lint and type check
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -19,25 +19,72 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - run: npm run lint
+      - run: npm run typecheck
+
+  playwright:
+    name: Playwright (shard ${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    defaults:
+      run:
+        working-directory: playwright
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
       - run: npx playwright install --with-deps chromium firefox webkit
-      # Pull requests run only the fast @smoke set, pushes to main run everything
+      # The suite is split across three machines that run in parallel.
+      # Pull requests run only the fast @smoke set, pushes to main run everything.
       - name: Run Playwright tests
-        run: npx playwright test ${{ github.event_name == 'pull_request' && '--grep @smoke' || '' }}
+        run: npx playwright test --shard=${{ matrix.shard }}/3 ${{ github.event_name == 'pull_request' && '--grep @smoke' || '' }}
       - uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
+        with:
+          name: blob-report-${{ matrix.shard }}
+          path: playwright/blob-report
+          retention-days: 1
+
+  playwright-report:
+    name: Merge Playwright reports
+    needs: playwright
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: playwright
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm install
+      - uses: actions/download-artifact@v5
+        with:
+          path: playwright/all-blob-reports
+          pattern: blob-report-*
+          merge-multiple: true
+      - name: Merge shard reports into one HTML report
+        run: npx playwright merge-reports --reporter html ./all-blob-reports
+      - uses: actions/upload-artifact@v5
         with:
           name: playwright-report
           path: playwright/playwright-report
           retention-days: 14
       - name: Prepare report for GitHub Pages
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: playwright/playwright-report
 
   publish-report:
     name: Publish Playwright report
-    needs: playwright
+    needs: playwright-report
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     permissions:
