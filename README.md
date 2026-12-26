@@ -20,7 +20,7 @@ This repository shows how I approach testing: the **same test scenarios automate
 | [`cypress/`](cypress) | Cypress, TypeScript | The same UI tests, custom commands, fixtures |
 | [`selenium-java/`](selenium-java) | Selenium 4, Rest Assured, Java, TestNG, Maven | The same UI tests (Page Object Model with explicit waits) and API tests with Rest Assured, including JSON schema validation |
 | [`api-tests/`](api-tests) | Postman, Newman | CRUD and negative tests for a REST API |
-| [`docs/`](docs) | Markdown | [Test plan](docs/test-plan.md), [test cases](docs/test-cases.md), [bug reports](docs/bug-reports.md) |
+| [`docs/`](docs) | Markdown | [Test plan](docs/test-plan.md), [test cases](docs/test-cases.md), [bug reports](docs/bug-reports.md), [AI-assisted testing](docs/ai-assisted-testing.md) |
 | [`.github/workflows/`](.github/workflows) | GitHub Actions | All four suites run on every push |
 
 **Application under test:** [SauceDemo](https://www.saucedemo.com) (demo web shop) and [Restful Booker](https://restful-booker.herokuapp.com) (demo REST API).
@@ -67,6 +67,7 @@ The Playwright suite goes further than the shared scenarios and shows features u
 | **Data-driven tests** | [`checkout.spec.ts`](playwright/tests/checkout.spec.ts), [`cart.spec.ts`](playwright/tests/cart.spec.ts) | One test definition runs for every required checkout field and every sort option |
 | **Sharding** | [GitHub Actions](.github/workflows/tests.yml) | The suite is split across 3 parallel machines in CI; the shard results are merged into one HTML report |
 | **Lint and type check** | [`eslint.config.mjs`](playwright/eslint.config.mjs) | ESLint with the Playwright plugin (missing `await`, tests without assertions, focused tests) and a TypeScript check run on every push |
+| **AI-assisted tests** | [`docs/ai-assisted-testing.md`](docs/ai-assisted-testing.md) | TC-12, TC-13 and TC-14 were planned and generated with Playwright's AI agents (planner, generator, healer) in Claude Code, then reviewed and corrected by me; the page shows what the AI did, what I changed, and the bug it surfaced |
 
 ```bash
 npm run test:smoke        # only @smoke tests
