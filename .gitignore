@@ -17,6 +17,12 @@ cypress/cypress/downloads/
 selenium-java/target/
 selenium-java/test-output/
 
+# Database tests (Python)
+__pycache__/
+.pytest_cache/
+database-tests/report/
+database-tests/report.html
+
 # Newman
 api-tests/newman/
 

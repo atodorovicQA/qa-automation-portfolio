@@ -55,3 +55,29 @@ All API test cases are automated in Postman/Newman and in Java with Rest Assured
 | VIS-01 | Login page, full page | Matches the approved baseline (max 1% difference) |
 | VIS-02 | Product list, full page | Matches the approved baseline (max 1% difference) |
 | VIS-03 | One product card | Matches the approved baseline (max 1% difference) |
+
+## Database test cases (Python + SQL)
+
+Run on a database with 20,000 customers and 200,000 orders. Each DB rule also has a negative test that injects one known defect and checks that the rule finds it. See [database-tests](../database-tests).
+
+| ID | Area | Expected result |
+|---|---|---|
+| DB-00 | Volume | The database contains the configured number of customers, orders and items |
+| DB-01 | Data quality | Customer emails are unique (case insensitive) |
+| DB-02 | Data quality | Customer emails have a valid format |
+| DB-03 | Integrity | Every order belongs to an existing customer |
+| DB-04 | Integrity | Every order item belongs to an existing order |
+| DB-05 | Integrity | Every order has at least one item |
+| DB-06 | Data quality | Order total equals the sum of its items |
+| DB-07 | Data quality | Quantities and prices are positive |
+| DB-08 | Data quality | Order status is one of the allowed values |
+| DB-09 | Data quality | No order is placed before its customer was created |
+| REC-01 | Reconciliation | Source and target have the same number of orders |
+| REC-02 | Reconciliation | Source and target money totals are equal |
+| REC-03 | Reconciliation | Money totals per order status are equal |
+| REC-04 | Reconciliation | Every source row arrived in the target unchanged |
+| REC-05 | Reconciliation | The target has no extra or changed rows |
+| REC-06 – REC-09 | Reconciliation | A dropped row, a changed amount, a changed name and an extra row are each detected |
+| PERF-01 | Performance | Without an index, the customer order query scans the whole table |
+| PERF-02 | Performance | With an index, the query uses the index |
+| PERF-03 | Performance | The index makes the query at least 10x faster |

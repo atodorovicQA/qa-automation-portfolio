@@ -154,3 +154,22 @@ jobs:
         with:
           name: api-report
           path: api-tests/newman
+
+  database:
+    name: Database (Python + SQL)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: database-tests
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m pytest --html=report/database-report.html --self-contained-html
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: database-report
+          path: database-tests/report
